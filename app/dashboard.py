@@ -15,14 +15,22 @@ st.title("⚽ Bundesliga Match Intelligence")
 st.caption("Elo Ratings | Season Simulations | Home Advantage")
 
 # Database connection
+DATABASE_URL = None
+
 try:
-    from google.colab import userdata
-    DATABASE_URL = userdata.get("NEON_DATABASE_URL")
+    DATABASE_URL = st.secrets.get("NEON_DATABASE_URL")
 except Exception:
-    DATABASE_URL = os.getenv("NEON_DATABASE_URL")
+    pass
 
 if not DATABASE_URL:
-    st.error("Database URL not found. Check your Colab secret.")
+    try:
+        from google.colab import userdata
+        DATABASE_URL = userdata.get("NEON_DATABASE_URL")
+    except Exception:
+        DATABASE_URL = os.getenv("NEON_DATABASE_URL")
+
+if not DATABASE_URL:
+    st.error("Database URL not found. Configure NEON_DATABASE_URL in Streamlit Secrets.")
     st.stop()
 
 @st.cache_resource

@@ -103,6 +103,15 @@ The interactive dashboard contains seven pages:
 6. Model Report Card: Presents model evaluation information.
 7. Data Health: Displays database and pipeline health information.
 
+
+## Deployment
+
+The Bundesliga Match Intelligence dashboard was successfully deployed using Streamlit Community Cloud and connected to the PostgreSQL database hosted on Neon.
+
+**Live Dashboard:** https://bundesliga-match-intelligence-yedysu6svzz9jgxgjb8bos.streamlit.app/
+
+The deployed application was tested to verify that all seven dashboard pages load and display the expected information.
+
 ## 14. Testing and Results
 
 Pytest was used to test data validation and transformation functions. All 15 tests passed successfully, with zero failures.
